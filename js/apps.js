@@ -2,13 +2,13 @@
 
 // רשימת הכרטיסים בעמוד: שני משחקים פעילים ושניים בפיתוח
 const GAME_CARDS = [
-  { id: 'catch', title: 'לוכדי כוכבים', image: 'img/card-catch.svg', link: 'catch.html', active: true,
+  { id: 'catch', title: 'לוכדי כוכבים', image: '../img/card-catch.svg', link: 'catch.html', active: true,
     description: 'הזיזו את החללית ותפסו כוכבים נופלים לפני שייגמרו החיים. שלוש רמות קושי.' },
-  { id: 'memory', title: 'זיכרון בחלל', image: 'img/card-memory.svg', link: 'memory.html', active: true,
+  { id: 'memory', title: 'זיכרון בחלל', image: '../img/card-memory.svg', link: 'memory.html', active: true,
     description: 'מצאו את שמונת זוגות סמלי החלל בפחות מ-20 מהלכים.' },
-  { id: 'asteroids', title: 'מרוץ אסטרואידים', image: 'img/card-soon.svg', active: false,
+  { id: 'asteroids', title: 'מרוץ אסטרואידים', image: '../img/card-soon.svg', active: false,
     description: 'נווטו בין סלעי חלל במהירות גבוהה.' },
-  { id: 'planets', title: 'חידון כוכבי לכת', image: 'img/card-soon.svg', active: false,
+  { id: 'planets', title: 'חידון כוכבי לכת', image: '../img/card-soon.svg', active: false,
     description: 'כמה אתם יודעים על מערכת השמש?' }
 ];
 

@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<!-- catch.html – משחק התנועה "לוכדי כוכבים" -->
+<!-- html/catch.html – משחק התנועה "לוכדי כוכבים" -->
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>לוכדי כוכבים | תחנת משחק</title>
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/catch.css">
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/catch.css">
 </head>
 <body class="protected-page">
   <header class="site-header">
-    <a class="brand" href="apps.html"><img src="img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
+    <a class="brand" href="apps.html"><img src="../img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
     <nav aria-label="ניווט ראשי">
-      <a href="apps.html">חזרה ליישומים</a>
+      <a href="apps.html">יישומים</a>
+      <a href="catch.html" aria-current="page">לוכדי כוכבים</a>
+      <a href="memory.html">זיכרון בחלל</a>
     </nav>
     <div class="user-box">
       <span id="header-user" class="header-user"></span>
@@ -21,8 +23,11 @@
     </div>
   </header>
 
-  <main class="game-main">
-    <h1>לוכדי כוכבים</h1>
+  <main class="page">
+    <header class="page-head">
+      <h1>לוכדי כוכבים</h1>
+      <p class="lead">תפסו כוכבים נופלים ושרדו 45 שניות.</p>
+    </header>
 
     <!-- מסך פתיחה -->
     <section id="catch-start" class="card game-panel" aria-labelledby="catch-start-title">
@@ -47,7 +52,7 @@
         <span>זמן: <b id="hud-time">45</b></span>
       </div>
       <div id="catch-arena" class="arena">
-        <div id="ship" class="ship" aria-hidden="true"><img src="img/ship.svg" alt="" draggable="false"></div>
+        <div id="ship" class="ship" aria-hidden="true"><img src="../img/ship.svg" alt="" draggable="false"></div>
         <p id="catch-paused" class="paused-note" hidden>המשחק מושהה</p>
       </div>
       <div class="game-actions">
@@ -73,9 +78,9 @@
     </section>
   </main>
 
-  <script src="js/storage.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/catch.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/catch.js"></script>
 </body>
 </html>

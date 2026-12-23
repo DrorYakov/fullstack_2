@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<!-- apps.html – עמוד היישומים: כרטיסי משחקים, פרופיל אישי, משחקים אחרונים וטבלת שיאים -->
+<!-- html/apps.html – עמוד היישומים: כרטיסי משחקים, פרופיל אישי, משחקים אחרונים וטבלת שיאים -->
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>יישומים | תחנת משחק</title>
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/apps.css">
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/apps.css">
 </head>
 <body class="protected-page">
   <header class="site-header">
-    <a class="brand" href="apps.html"><img src="img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
+    <a class="brand" href="apps.html"><img src="../img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
     <nav aria-label="ניווט ראשי">
-      <a href="#games-title">משחקים</a>
-      <a href="#profile-title">הפרופיל שלי</a>
-      <a href="#leaderboard-title">שיאים</a>
+      <a href="apps.html" aria-current="page">יישומים</a>
+      <a href="catch.html">לוכדי כוכבים</a>
+      <a href="memory.html">זיכרון בחלל</a>
     </nav>
     <div class="user-box">
       <span id="header-user" class="header-user"></span>
@@ -23,17 +23,19 @@
     </div>
   </header>
 
-  <main class="apps-main">
-    <section aria-labelledby="games-title">
+  <main class="page">
+    <header class="page-head">
       <h1 id="games-title">בחרו משחק</h1>
+      <p class="lead">שני משחקים פעילים, ועוד שניים בפיתוח. התוצאות נשמרות בפרופיל שלכם.</p>
+    </header>
+    <section aria-labelledby="games-title">
       <div id="game-cards" class="card-grid"></div>
     </section>
 
     <section class="how-to">
       <details id="how-to-details">
         <summary>איך משחקים?</summary>
-        <iframe class="how-to-frame" title="מדריך קצר לשני המשחקים"
-          srcdoc='<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;background:#0f1d40;color:#eef3ff;margin:0;padding:12px 16px;line-height:1.6}h2{color:#3fe0d0;font-size:1.1rem;margin:.6em 0 .2em}b{color:#ffd166}ul{margin:0;padding-inline-start:1.2em}</style></head><body><h2>לוכדי כוכבים</h2><ul><li>בחרו רמת קושי ולחצו <b>התחלה</b>.</li><li>הזיזו את החללית בחיצים ימינה ושמאלה, בעכבר או במגע.</li><li>כל כוכב שנתפס שווה <b>10 נקודות</b>. כוכב שנפל מוריד חיים אחד.</li><li>שורדים 45 שניות עם חיים? ניצחון! נגמרו 3 החיים? הפסד.</li></ul><h2>זיכרון בחלל</h2><ul><li>הפכו שני קלפים בכל מהלך ומצאו את 8 הזוגות.</li><li>יש לכם עד <b>20 מהלכים</b>.</li><li>כל זוג שווה <b>100 נקודות</b>, ובניצחון מקבלים עוד 10 נקודות על כל מהלך שלא נוצל.</li></ul></body></html>'></iframe>
+        <iframe class="how-to-frame" title="מדריך קצר לשני המשחקים" src="how-to.html"></iframe>
       </details>
     </section>
 
@@ -95,9 +97,9 @@
     </div>
   </main>
 
-  <script src="js/storage.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/apps.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/apps.js"></script>
 </body>
 </html>

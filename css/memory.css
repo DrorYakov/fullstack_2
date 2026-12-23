@@ -1,13 +1,13 @@
 /* memory.css – עיצוב משחק הזיכרון "זיכרון בחלל": לוח 4×4 וקלפים מתהפכים */
 
-.game-intro { color: var(--text-dim); text-align: center; max-width: 640px; margin: 0 auto 1rem; }
-
 .memory-board {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: clamp(0.4rem, 2vw, 0.8rem);
-  max-width: 520px;
-  margin: 0 auto 1rem;
+  gap: 0.6rem;
+  /* הלוח ריבועי, ולכן הגבלת הרוחב לפי גובה החלון מכניסה את כולו למסך */
+  max-width: clamp(18rem, 100vh - 23rem, 36rem);
+  margin: 0 auto var(--space-2);
+  container-type: inline-size;
 }
 
 .memory-card {
@@ -17,7 +17,7 @@
   background: transparent;
   cursor: pointer;
   perspective: 600px;
-  border-radius: 12px;
+  border-radius: var(--radius-small);
 }
 /* קלף מושבת (זוג שנמצא או סוף סיבוב) נשאר בצבע מלא – הדפדפן מעמעם כברירת מחדל */
 .memory-card:disabled { cursor: default; color: var(--text); }
@@ -39,7 +39,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: var(--radius-small);
   border: 2px solid var(--line);
   backface-visibility: hidden;
 }
@@ -53,8 +53,8 @@
 .memory-card:hover:not(:disabled) .memory-card-back { border-color: var(--teal); }
 .memory-card-front {
   transform: rotateY(180deg);
-  background: #0a1533;
-  font-size: clamp(1.6rem, 7vw, 2.6rem);
+  background: var(--bg-sunken);
+  font-size: 11cqi;
 }
 .memory-card.is-matched .memory-card-front {
   border-color: var(--success);

@@ -26,8 +26,8 @@
 | R14 | עוגייה: שם משתמש בלבד, 30 דקות, Max-Age, Path, SameSite=Lax, ללא הארכה, מחיקה ביציאה | `auth.js` | בדיקת `context.cookies()` ו-T-PRO-05 | `exp=1800`, `Lax`, נמחקת ביציאה | ✅ |
 | R15 | lang, RTL, UTF-8, כותרת ייחודית, viewport, header, nav, main, label | 5 עמודי HTML | T-UI-05 | ✅ | ✅ |
 | R16 | עיצוב שמי לילה, ניגודיות, focus, hover, disabled, נייד | `css/*` | צילומי מסך ו-T-UI-03/06 | ✅ | ✅ |
-| R17 | iframe עם title ו-srcdoc סטטי בעברית | `apps.html` | T-UI-02 | ✅ | ✅ |
-| R18 | נתיבים יחסיים ועבודה מתיקיית משנה | כל הקישורים | T-ZIP-01 | נבדק תחת `/games-portal/` | ✅ |
+| R17 | iframe עם title ותוכן סטטי בעברית | `html/apps.html`, `html/how-to.html` | T-UI-02 | ✅ | ✅ |
+| R18 | נתיבים יחסיים ועבודה מתיקיית משנה | כל הקישורים | T-ZIP-01 | נבדק תחת `/games-portal/` במבנה הקודם; במבנה החדש ראו T-DIR | ✅ |
 | R19 | הרשמה: שדות, כללים מוצגים, בדיקות HTML ו-JS, שגיאה ליד השדה ומיקוד | `register.*` | T-REG-01..12 | ✅ | ✅ |
 | R20 | שם משתמש בלי תלות באותיות גדולות/קטנות, מניעת כפילות ולחיצה כפולה | `storage.js` `normalizeUsername`, `register.js` | T-REG-03, T-REG-10 | ✅ | ✅ |
 | R21 | כניסה אוטומטית אחרי הרשמה, שנספרת פעם אחת | `registerUser` ו-`completeLogin` | T-ACC-1 | מונה 1 | ✅ |

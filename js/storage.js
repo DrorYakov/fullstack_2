@@ -1,9 +1,10 @@
 // storage.js – שכבת הגישה היחידה ל-localStorage: קריאה, כתיבה ועדכון של משתמשים ותוצאות משחקים.
 
-// מפתחות האחסון הייחודיים לפרויקט – שני מערכים נפרדים
+// מפתחות האחסון הייחודיים לפרויקט – שני מערכים נפרדים ורשומת חיבור אחת
 const STORAGE_KEYS = {
   users: 'tahanatMischak.users.v1',
-  games: 'tahanatMischak.games.v1'
+  games: 'tahanatMischak.games.v1',
+  session: 'tahanatMischak.session.v1' // חיבור פעיל, רק בפתיחה כקובץ (file://)
 };
 
 // קורא מערך JSON ממפתח נתון. מפתח חסר מחזיר מערך ריק; מידע פגום נשמר בגיבוי ולא נמחק בשקט.
@@ -132,4 +133,31 @@ function getGamesOfUser(username) {
   return getGames().filter(function (game) {
     return normalizeUsername(game.username) === key;
   });
+}
+
+// שומר את רשומת החיבור: { username, expiresAt }
+function writeSession(session) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(session));
+  } catch (error) {
+    // בלי רשומת חיבור המשתמש פשוט יתבקש להתחבר שוב
+  }
+}
+
+// מחזיר את רשומת החיבור, או null אם היא חסרה או פגומה
+function readSession() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.session));
+  } catch (error) {
+    return null;
+  }
+}
+
+// מוחק את רשומת החיבור
+function removeSession() {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.session);
+  } catch (error) {
+    // האחסון חסום, ולכן גם אין רשומה למחוק
+  }
 }

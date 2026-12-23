@@ -1,12 +1,10 @@
 /* apps.css – עיצוב עמוד היישומים: רשת כרטיסים, מדריך, פרופיל וטבלת שיאים */
 
-.apps-main { max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem; }
-
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: var(--gap);
-  margin-bottom: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .game-card {
@@ -16,25 +14,25 @@
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.game-card:hover { transform: translateY(-4px); border-color: var(--teal); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
-.game-card img { width: 100%; height: auto; display: block; background: #0a1533; }
-.game-card-body { display: flex; flex-direction: column; flex: 1; gap: 0.25rem; padding: 1rem 1.1rem 1.2rem; }
+.game-card:hover { transform: translateY(-0.25rem); border-color: var(--teal); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+.game-card img { width: 100%; height: auto; display: block; background: var(--bg-sunken); }
+.game-card-body { display: flex; flex-direction: column; flex: 1; gap: 0.25rem; padding: var(--space-2); }
 .game-card-body p { flex: 1; color: var(--text-dim); }
 .game-card-body .btn { align-self: flex-start; }
 .game-card h2 { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
-.game-card.is-disabled { opacity: 0.6; }
+.game-card.is-disabled { opacity: 0.75; }
 .game-card.is-disabled:hover { transform: none; border-color: var(--line); box-shadow: var(--shadow); }
 .badge {
   font-size: 0.75rem;
-  color: #0a1430;
+  color: var(--on-accent);
   background: var(--teal);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0.1rem 0.6rem;
 }
 
 /* מדריך "איך משחקים?" */
-.how-to { margin-bottom: 1.5rem; }
+.how-to { margin-bottom: var(--space-3); }
 .how-to summary {
   cursor: pointer;
   display: inline-block;
@@ -42,7 +40,7 @@
   color: var(--yellow);
   padding: 0.5rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--bg-panel);
   transition: background-color 0.2s ease;
 }
@@ -50,7 +48,7 @@
 .how-to-frame {
   display: block;
   width: 100%;
-  height: 330px;
+  height: 24rem;
   margin-top: 0.75rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -58,25 +56,36 @@
 }
 
 .apps-columns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap);
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  align-items: start;
 }
-.apps-columns > .card { flex: 1 1 420px; min-width: 0; }
+.apps-columns > .card { min-width: 0; }
 
 .profile-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
-  margin: 0 0 1.5rem;
+  margin: 0 0 var(--space-3);
 }
-.profile-list div { background: #0a1533; border-radius: 10px; padding: 0.5rem 0.75rem; }
+.profile-list div { background: var(--bg-sunken); border-radius: var(--radius-small); padding: 0.5rem 0.75rem; }
 .profile-list dt { font-size: 0.85rem; color: var(--text-dim); }
 .profile-list dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 
-.filters { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.filters .field { flex: 1 1 150px; }
+.filters { display: flex; gap: 0 var(--space-2); }
+.filters .field { flex: 1; min-width: 0; }
 
 tr.is-me td { color: var(--yellow); font-weight: 700; }
 .note { font-size: 0.85rem; color: var(--text-dim); margin: 0.75rem 0 0; }
+
+/* מסך צר: כרטיסים בשתי עמודות, והפרופיל מעל טבלת השיאים */
+@media (max-width: 1200px) {
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .apps-columns { grid-template-columns: 1fr; }
+}
+
+/* טלפון: כרטיס אחד בכל שורה */
+@media (max-width: 760px) {
+  .card-grid { grid-template-columns: 1fr; }
+}

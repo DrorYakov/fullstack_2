@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<!-- memory.html – משחק הזיכרון "זיכרון בחלל" -->
+<!-- html/memory.html – משחק הזיכרון "זיכרון בחלל" -->
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>זיכרון בחלל | תחנת משחק</title>
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/memory.css">
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/memory.css">
 </head>
 <body class="protected-page">
   <header class="site-header">
-    <a class="brand" href="apps.html"><img src="img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
+    <a class="brand" href="apps.html"><img src="../img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
     <nav aria-label="ניווט ראשי">
-      <a href="apps.html">חזרה ליישומים</a>
+      <a href="apps.html">יישומים</a>
+      <a href="catch.html">לוכדי כוכבים</a>
+      <a href="memory.html" aria-current="page">זיכרון בחלל</a>
     </nav>
     <div class="user-box">
       <span id="header-user" class="header-user"></span>
@@ -21,10 +23,12 @@
     </div>
   </header>
 
-  <main class="game-main">
-    <h1>זיכרון בחלל</h1>
-    <p class="game-intro">הפכו שני קלפים בכל מהלך ומצאו את 8 הזוגות בתוך 20 מהלכים. כל זוג שווה 100 נקודות,
+  <main class="page">
+    <header class="page-head">
+      <h1>זיכרון בחלל</h1>
+      <p class="lead">הפכו שני קלפים בכל מהלך ומצאו את 8 הזוגות בתוך 20 מהלכים. כל זוג שווה 100 נקודות,
        ובניצחון מקבלים בונוס של 10 נקודות על כל מהלך שלא נוצל. רמת הקושי: רגילה.</p>
+    </header>
 
     <div class="hud">
       <span>מהלכים שנותרו: <b id="mem-moves-left">20</b></span>
@@ -32,8 +36,6 @@
       <span>זמן: <b id="mem-time">0:00</b></span>
       <span>ניקוד: <b id="mem-score">0</b></span>
     </div>
-
-    <div id="memory-board" class="memory-board" role="group" aria-label="לוח הקלפים"></div>
 
     <section id="memory-end" class="card game-panel" aria-labelledby="memory-end-title" hidden>
       <h2 id="memory-end-title"></h2>
@@ -46,15 +48,17 @@
       <p id="memory-save-message" class="message" role="status" hidden></p>
     </section>
 
+    <div id="memory-board" class="memory-board" role="group" aria-label="לוח הקלפים"></div>
+
     <div class="game-actions">
       <button type="button" id="memory-new-button" class="btn btn-primary">סיבוב חדש</button>
       <a href="apps.html" class="btn">חזרה ליישומים</a>
     </div>
   </main>
 
-  <script src="js/storage.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/memory.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/memory.js"></script>
 </body>
 </html>

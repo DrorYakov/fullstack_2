@@ -108,7 +108,7 @@ async function handleLoginSubmit(event) {
 function handleLoginResult(username, result) {
   if (result.status === 'ok') {
     stopCountdown();
-    window.location.href = 'apps.html';
+    window.location.href = 'html/apps.html';
     return;
   }
   loginPassword.value = '';
@@ -138,7 +138,7 @@ function showRedirectReason() {
   if (current) {
     pageMessage.textContent = 'כבר מחוברים כ-' + current.username + '. ';
     const link = createElement('a', 'מעבר ליישומים');
-    link.href = 'apps.html';
+    link.href = 'html/apps.html';
     pageMessage.appendChild(link);
     pageMessage.className = 'message message-info';
     pageMessage.hidden = false;

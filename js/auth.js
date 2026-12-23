@@ -10,11 +10,9 @@ const AUTH_SETTINGS = {
   guardIntervalMs: 15000    // כל כמה זמן בודקים שהחיבור עדיין בתוקף
 };
 
-// נתיב העוגייה: התיקייה שבה נמצאים עמודי האתר, כך שהיא משותפת לכל העמודים גם בתיקיית משנה
-function getCookiePath() {
-  const path = window.location.pathname;
-  return path.substring(0, path.lastIndexOf('/') + 1) || '/';
-}
+// בפתיחה בלחיצה כפולה (file://) הדפדפן לא שומר עוגיות.
+// במצב הזה החיבור נשמר ב-localStorage, עם אותו זמן תפוגה כמו העוגייה
+const COOKIES_AVAILABLE = window.location.protocol !== 'file:';
 
 // הופך מערך בתים למחרוזת הקסדצימלית
 function bytesToHex(bytes) {
@@ -52,17 +50,29 @@ async function hashPassword(password, saltHex) {
 // יוצר עוגיית חיבור עם שם המשתמש המקודד בלבד, לתוקף קבוע מרגע הכניסה
 function setSessionCookie(username) {
   const maxAge = AUTH_SETTINGS.sessionMinutes * 60;
+  if (!COOKIES_AVAILABLE) {
+    writeSession({ username: username, expiresAt: Date.now() + maxAge * 1000 });
+    return;
+  }
   document.cookie = AUTH_SETTINGS.cookieName + '=' + encodeURIComponent(username) +
-    '; Max-Age=' + maxAge + '; Path=' + getCookiePath() + '; SameSite=Lax';
+    '; Max-Age=' + maxAge + '; Path=/; SameSite=Lax';
 }
 
-// מוחק את עוגיית החיבור באותו נתיב שבו נוצרה
+// מוחק את עוגיית החיבור. הנתיב חייב להיות זהה לנתיב שבו נוצרה
 function clearSessionCookie() {
-  document.cookie = AUTH_SETTINGS.cookieName + '=; Max-Age=0; Path=' + getCookiePath() + '; SameSite=Lax';
+  if (!COOKIES_AVAILABLE) {
+    removeSession();
+    return;
+  }
+  document.cookie = AUTH_SETTINGS.cookieName + '=; Max-Age=0; Path=/; SameSite=Lax';
 }
 
 // קורא את שם המשתמש מהעוגייה. מחזיר מחרוזת, או null אם אין עוגייה או שהיא פגומה
 function getSessionUsername() {
+  if (!COOKIES_AVAILABLE) {
+    const session = readSession();
+    return session && session.expiresAt > Date.now() ? session.username : null;
+  }
   const parts = document.cookie ? document.cookie.split('; ') : [];
   for (const part of parts) {
     const eq = part.indexOf('=');
@@ -175,9 +185,9 @@ async function attemptLogin(username, password) {
   return { status: 'wrong', remaining: AUTH_SETTINGS.maxFailedAttempts - failed };
 }
 
-// מעביר לעמוד הכניסה עם סיבה שתוצג למשתמש
+// מעביר מעמוד בתיקייה html לעמוד הכניסה שבתיקייה הראשית, עם סיבה שתוצג למשתמש
 function redirectToLogin(reason) {
-  window.location.replace('index.html?reason=' + encodeURIComponent(reason));
+  window.location.replace('../index.html?reason=' + encodeURIComponent(reason));
 }
 
 // יציאה: מחיקת העוגייה וחזרה לעמוד הכניסה

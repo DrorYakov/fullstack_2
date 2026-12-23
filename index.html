@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- index.html – עמוד הכניסה של תחנת משחק -->
+<!-- index.html – עמוד הכניסה, וקובץ הפתיחה של האתר. שאר העמודים בתיקייה html -->
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -9,19 +9,21 @@
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/auth.css">
 </head>
-<body class="auth-page">
+<body>
   <header class="site-header">
     <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
     <nav aria-label="ניווט ראשי">
-      <a href="register.html">הרשמה</a>
+      <a href="index.html" aria-current="page">כניסה</a>
+      <a href="html/register.html">הרשמה</a>
     </nav>
   </header>
 
-  <main class="auth-main">
-    <section class="card auth-card" aria-labelledby="login-title">
+  <main class="page">
+    <header class="page-head">
       <h1 id="login-title">כניסה לתחנה</h1>
       <p class="lead">התחברו כדי לשחק ב"לוכדי כוכבים" וב"זיכרון בחלל" ולשמור את השיאים שלכם.</p>
-
+    </header>
+    <section class="card auth-card" aria-labelledby="login-title">
       <p id="page-message" class="message" role="status" hidden></p>
 
       <form id="login-form" novalidate>
@@ -39,7 +41,7 @@
         <button type="submit" class="btn btn-primary" id="login-button">כניסה</button>
       </form>
 
-      <p class="switch-link">עדיין אין לכם חשבון? <a href="register.html">להרשמה</a></p>
+      <p class="switch-link">עדיין אין לכם חשבון? <a href="html/register.html">להרשמה</a></p>
     </section>
   </main>
 

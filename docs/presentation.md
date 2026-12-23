@@ -3,14 +3,15 @@
 **משך מוצע:** 10 דקות, 5 לכל שותף. כל שותף מסוגל להסביר גם את החלקים של השני.
 
 **הכנה לפני ההצגה:**
-- הפעילו `python -m http.server 8080 --bind 127.0.0.1` ופתחו חלון גלישה בסתר בכתובת `http://localhost:8080/`.
+- פתחו את `index.html` בלחיצה כפולה ב-Chrome או ב-Edge.
+- כדי להראות עוגייה אמיתית ב-DevTools, פתחו גם לשונית דרך Live Server או `python -m http.server 8080`. לשתי הדרכים אחסון נפרד.
 - הכינו מראש חשבון דמה שני עם תוצאות, כדי שטבלת השיאים לא תהיה ריקה.
 
 | # | זמן | מציג | מה מדגימים | מה מסבירים בקוד |
 | --- | --- | --- | --- | --- |
 | 1 | 0:00–1:40 | שותף א׳ | הרשמה: שגיאה בשדה, שם תפוס בשינוי אותיות, הרשמה מוצלחת | `validateRegField` ב-`register.js` (בדיקות HTML ו-JS), `registerUser` ב-`auth.js` (PBKDF2 ומלח) |
-| 2 | 1:40–3:20 | שותף ב׳ | יציאה וכניסה מחדש. העוגייה ב-DevTools | `setSessionCookie`: Max-Age, Path, SameSite. `completeLogin` מגדיל את המונה פעם אחת |
-| 3 | 3:20–5:00 | שותף ב׳ | עמוד היישומים: פרופיל, 5 אחרונים, "איך משחקים?" | `renderRecentGames`, `textContent`, iframe עם `srcdoc` |
+| 2 | 1:40–3:20 | שותף ב׳ | יציאה וכניסה מחדש. החיבור ב-DevTools (עוגייה דרך שרת, localStorage בפתיחה כקובץ) | `setSessionCookie`: Max-Age, Path, SameSite. `completeLogin` מגדיל את המונה פעם אחת |
+| 3 | 3:20–5:00 | שותף ב׳ | עמוד היישומים: פרופיל, 5 אחרונים, "איך משחקים?" | `renderRecentGames`, `textContent`, iframe שטוען את `how-to.html` |
 | 4 | 5:00–6:40 | שותף א׳ | לוכדי כוכבים: רמה קשה, חיצים ועכבר, סיום ושמירה | `gameLoop` (requestAnimationFrame ו-dt), `checkStars` (getBoundingClientRect), `AbortController` |
 | 5 | 6:40–8:20 | שותף ב׳ | זיכרון בחלל: אי-התאמה ונעילה, ניצחון וניקוד | אובייקט המצב, `handleCardClick` (קודם מצב ואז DOM), `setTimeout` של 800 מ״ש, `calculateScore` |
 | 6 | 8:20–9:10 | שותף א׳ | חזרה לטבלת השיאים: סינון לפי רמה ושוויון | `compareResults` ושורה אחת לכל משתמש |

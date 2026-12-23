@@ -7,16 +7,16 @@
   gap: 0.75rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 0.75rem 1rem 1rem;
-  margin: 0 0 1.25rem;
+  padding: 0.75rem var(--space-2) var(--space-2);
+  margin: 0 0 var(--space-3);
 }
 .difficulty-picker label {
   display: flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  background: #0a1533;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -28,8 +28,7 @@
   position: relative;
   direction: ltr;
   width: 100%;
-  height: min(62vh, 520px);
-  min-height: 320px;
+  height: clamp(18rem, 100vh - 21rem, 36rem);
   overflow: hidden;
   border: 2px solid var(--line);
   border-radius: var(--radius);
@@ -39,6 +38,7 @@
   cursor: crosshair;
 }
 
+/* החללית והכוכבים בפיקסלים קבועים: הקוד ב-catch.js מחשב לפיהם את הגבולות (starSize) */
 .ship {
   position: absolute;
   left: 0;
@@ -79,7 +79,6 @@
   100% { filter: drop-shadow(0 0 0 var(--yellow)); transform: scale(1); }
 }
 
-@media (max-width: 560px) {
-  .arena { height: 58vh; min-height: 300px; }
+@media (max-width: 760px) {
   .ship { width: 52px; height: 46px; }
 }
