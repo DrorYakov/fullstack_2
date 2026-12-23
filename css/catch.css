@@ -1,0 +1,85 @@
+/* catch.css – עיצוב משחק התנועה "לוכדי כוכבים": זירה, חללית, כוכבים ומסכי פתיחה וסיום */
+
+.difficulty-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem 1rem;
+  margin: 0 0 1.25rem;
+}
+.difficulty-picker label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: #0a1533;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.difficulty-picker label:hover { background: var(--bg-panel-2); }
+.difficulty-picker input { accent-color: var(--yellow); width: 1.1rem; height: 1.1rem; }
+
+/* הזירה: תנועה בכיוון פיזי שמאל-ימין, בלי קשר ל-RTL של העמוד */
+.arena {
+  position: relative;
+  direction: ltr;
+  width: 100%;
+  height: min(62vh, 520px);
+  min-height: 320px;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at bottom, #1b3474 0%, #070f26 75%);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.ship {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: 64px;
+  height: 56px;
+  will-change: transform;
+}
+.ship img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.ship.caught img { animation: ship-flash 0.3s ease; }
+
+.star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  background: url("../img/star.svg") center / contain no-repeat;
+  will-change: transform;
+}
+
+.paused-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--yellow);
+  background: rgba(7, 15, 38, 0.7);
+}
+
+@keyframes ship-flash {
+  0% { filter: drop-shadow(0 0 0 var(--yellow)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 12px var(--yellow)); transform: scale(1.12); }
+  100% { filter: drop-shadow(0 0 0 var(--yellow)); transform: scale(1); }
+}
+
+@media (max-width: 560px) {
+  .arena { height: 58vh; min-height: 300px; }
+  .ship { width: 52px; height: 46px; }
+}

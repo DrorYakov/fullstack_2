@@ -1,0 +1,14 @@
+# קבצים שאינם חלק מהפרויקט
+node_modules/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+# קובץ ההנחיות המקורי אינו חלק מההגשה
+Claude-Code-Prompt.md
+# תוצרי בדיקה זמניים
+test-results/
+.playwright-mcp/

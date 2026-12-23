@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56"><!-- החללית של השחקן -->
+<path d="M32 2c8 8 12 20 12 32H20C20 22 24 10 32 2z" fill="#eef3ff"/>
+<circle cx="32" cy="22" r="6" fill="#3fe0d0" stroke="#0f1d40" stroke-width="2"/>
+<path d="M20 26L6 44l14-4zM44 26l14 18-14-4z" fill="#ffd166"/>
+<path d="M24 34h16l-3 8H27z" fill="#aab8dd"/>
+<path d="M27 42h10l-5 12z" fill="#ff9f43"/>
+</svg>

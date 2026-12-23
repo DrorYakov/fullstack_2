@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><!-- איור כרטיס למשחק בפיתוח -->
+<rect width="320" height="180" fill="#0a1533"/>
+<circle cx="160" cy="90" r="38" fill="none" stroke="#2a3f78" stroke-width="6" stroke-dasharray="14 10"/>
+<path d="M146 78a14 14 0 1 1 20 13c-4 2-6 5-6 9" fill="none" stroke="#aab8dd" stroke-width="6" stroke-linecap="round"/>
+<circle cx="160" cy="112" r="4" fill="#aab8dd"/>
+</svg>

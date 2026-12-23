@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- apps.html – עמוד היישומים: כרטיסי משחקים, פרופיל אישי, משחקים אחרונים וטבלת שיאים -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>יישומים | תחנת משחק</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/apps.css">
+</head>
+<body class="protected-page">
+  <header class="site-header">
+    <a class="brand" href="apps.html"><img src="img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
+    <nav aria-label="ניווט ראשי">
+      <a href="#games-title">משחקים</a>
+      <a href="#profile-title">הפרופיל שלי</a>
+      <a href="#leaderboard-title">שיאים</a>
+    </nav>
+    <div class="user-box">
+      <span id="header-user" class="header-user"></span>
+      <button type="button" id="logout-button" class="btn btn-ghost">יציאה</button>
+    </div>
+  </header>
+
+  <main class="apps-main">
+    <section aria-labelledby="games-title">
+      <h1 id="games-title">בחרו משחק</h1>
+      <div id="game-cards" class="card-grid"></div>
+    </section>
+
+    <section class="how-to">
+      <details id="how-to-details">
+        <summary>איך משחקים?</summary>
+        <iframe class="how-to-frame" title="מדריך קצר לשני המשחקים"
+          srcdoc='<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;background:#0f1d40;color:#eef3ff;margin:0;padding:12px 16px;line-height:1.6}h2{color:#3fe0d0;font-size:1.1rem;margin:.6em 0 .2em}b{color:#ffd166}ul{margin:0;padding-inline-start:1.2em}</style></head><body><h2>לוכדי כוכבים</h2><ul><li>בחרו רמת קושי ולחצו <b>התחלה</b>.</li><li>הזיזו את החללית בחיצים ימינה ושמאלה, בעכבר או במגע.</li><li>כל כוכב שנתפס שווה <b>10 נקודות</b>. כוכב שנפל מוריד חיים אחד.</li><li>שורדים 45 שניות עם חיים? ניצחון! נגמרו 3 החיים? הפסד.</li></ul><h2>זיכרון בחלל</h2><ul><li>הפכו שני קלפים בכל מהלך ומצאו את 8 הזוגות.</li><li>יש לכם עד <b>20 מהלכים</b>.</li><li>כל זוג שווה <b>100 נקודות</b>, ובניצחון מקבלים עוד 10 נקודות על כל מהלך שלא נוצל.</li></ul></body></html>'></iframe>
+      </details>
+    </section>
+
+    <div class="apps-columns">
+      <section class="card profile" aria-labelledby="profile-title">
+        <h2 id="profile-title">הפרופיל שלי</h2>
+        <dl class="profile-list">
+          <div><dt>שם מלא</dt><dd id="profile-fullname"></dd></div>
+          <div><dt>שם משתמש</dt><dd id="profile-username"></dd></div>
+          <div><dt>מספר כניסות</dt><dd id="profile-logins"></dd></div>
+          <div><dt>כניסה אחרונה</dt><dd id="profile-last-login"></dd></div>
+          <div><dt>שיא ב"לוכדי כוכבים"</dt><dd id="best-catch"></dd></div>
+          <div><dt>שיא ב"זיכרון בחלל"</dt><dd id="best-memory"></dd></div>
+        </dl>
+
+        <h3>חמשת המשחקים האחרונים שלי</h3>
+        <p id="recent-empty" class="empty-state" hidden>עדיין לא שיחקתם. בחרו משחק למעלה והתחילו לצבור נקודות!</p>
+        <div class="table-wrap">
+          <table id="recent-table">
+            <thead>
+              <tr><th scope="col">משחק</th><th scope="col">רמה</th><th scope="col">תאריך</th><th scope="col">משך</th><th scope="col">תוצאה</th><th scope="col">ניקוד</th></tr>
+            </thead>
+            <tbody id="recent-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card leaderboard" aria-labelledby="leaderboard-title">
+        <h2 id="leaderboard-title">טבלת שיאים</h2>
+        <form class="filters" id="leaderboard-filters">
+          <div class="field">
+            <label for="board-game">משחק</label>
+            <select id="board-game">
+              <option value="catch">לוכדי כוכבים</option>
+              <option value="memory">זיכרון בחלל</option>
+            </select>
+          </div>
+          <div class="field" id="board-difficulty-field">
+            <label for="board-difficulty">רמת קושי</label>
+            <select id="board-difficulty">
+              <option value="all">כל הרמות</option>
+              <option value="easy">קלה</option>
+              <option value="medium">בינונית</option>
+              <option value="hard">קשה</option>
+            </select>
+          </div>
+        </form>
+        <p id="board-empty" class="empty-state" hidden>אין עדיין תוצאות בסינון הזה. היו הראשונים!</p>
+        <div class="table-wrap">
+          <table id="board-table">
+            <thead>
+              <tr><th scope="col">דירוג</th><th scope="col">שם משתמש</th><th scope="col">רמה</th><th scope="col">ניקוד</th><th scope="col">משך</th><th scope="col">תאריך</th></tr>
+            </thead>
+            <tbody id="board-body"></tbody>
+          </table>
+        </div>
+        <p class="note">הטבלה כוללת את השחקנים שנרשמו בדפדפן הזה בלבד.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/apps.js"></script>
+</body>
+</html>

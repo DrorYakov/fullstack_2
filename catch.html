@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- catch.html – משחק התנועה "לוכדי כוכבים" -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>לוכדי כוכבים | תחנת משחק</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/catch.css">
+</head>
+<body class="protected-page">
+  <header class="site-header">
+    <a class="brand" href="apps.html"><img src="img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
+    <nav aria-label="ניווט ראשי">
+      <a href="apps.html">חזרה ליישומים</a>
+    </nav>
+    <div class="user-box">
+      <span id="header-user" class="header-user"></span>
+      <button type="button" id="logout-button" class="btn btn-ghost">יציאה</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <h1>לוכדי כוכבים</h1>
+
+    <!-- מסך פתיחה -->
+    <section id="catch-start" class="card game-panel" aria-labelledby="catch-start-title">
+      <h2 id="catch-start-title">מוכנים להמראה?</h2>
+      <p>הזיזו את החללית בחיצים ימינה ושמאלה, בעכבר או במגע, ותפסו כוכבים נופלים. כל כוכב שווה 10 נקודות.
+         כוכב שנופל מוריד חיים אחד. שרדו 45 שניות עם 3 החיים כדי לנצח.</p>
+      <fieldset class="difficulty-picker">
+        <legend>בחרו רמת קושי</legend>
+        <label><input type="radio" name="difficulty" value="easy" checked> קלה</label>
+        <label><input type="radio" name="difficulty" value="medium"> בינונית</label>
+        <label><input type="radio" name="difficulty" value="hard"> קשה</label>
+      </fieldset>
+      <button type="button" id="catch-start-button" class="btn btn-primary">התחלה</button>
+    </section>
+
+    <!-- אזור המשחק -->
+    <section id="catch-play" class="game-play" aria-label="אזור המשחק" hidden>
+      <div class="hud" aria-live="off">
+        <span>ניקוד: <b id="hud-score">0</b></span>
+        <span>חיים: <b id="hud-lives">3</b></span>
+        <span>רמה: <b id="hud-level"></b></span>
+        <span>זמן: <b id="hud-time">45</b></span>
+      </div>
+      <div id="catch-arena" class="arena">
+        <div id="ship" class="ship" aria-hidden="true"><img src="img/ship.svg" alt="" draggable="false"></div>
+        <p id="catch-paused" class="paused-note" hidden>המשחק מושהה</p>
+      </div>
+      <div class="game-actions">
+        <button type="button" id="catch-quit-button" class="btn">הפסקת הסיבוב</button>
+      </div>
+    </section>
+
+    <!-- מסך סיום -->
+    <section id="catch-end" class="card game-panel" aria-labelledby="catch-end-title" hidden>
+      <h2 id="catch-end-title"></h2>
+      <p id="catch-end-reason"></p>
+      <dl class="result-list">
+        <div><dt>ניקוד</dt><dd id="end-score"></dd></div>
+        <div><dt>רמה</dt><dd id="end-level"></dd></div>
+        <div><dt>משך</dt><dd id="end-duration"></dd></div>
+      </dl>
+      <p id="catch-save-message" class="message" role="status" hidden></p>
+      <div class="game-actions">
+        <button type="button" id="catch-again-button" class="btn btn-primary">שחקו שוב</button>
+        <button type="button" id="catch-change-button" class="btn">החלפת רמה</button>
+        <a href="apps.html" class="btn">חזרה ליישומים</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/catch.js"></script>
+</body>
+</html>

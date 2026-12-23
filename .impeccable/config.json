@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "catch.html"
+        ],
+        "createdAt": "2026-12-17T08:08:52.862Z",
+        "reason": "Claude triage: L49 is the game arena; the ship image sits 8px from the arena bottom by game design, no text is flush against the border"
+      }
+    ]
+  }
+}

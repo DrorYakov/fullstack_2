@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- register.html – עמוד ההרשמה של תחנת משחק -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הרשמה | תחנת משחק</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
+    <nav aria-label="ניווט ראשי">
+      <a href="index.html">כניסה</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="card auth-card" aria-labelledby="register-title">
+      <h1 id="register-title">הרשמה לתחנה</h1>
+      <p class="lead">כל השדות הם שדות חובה.</p>
+
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="reg-username">שם משתמש</label>
+          <input id="reg-username" name="username" type="text" autocomplete="username" required
+                 minlength="3" maxlength="20" pattern="[A-Za-zא-ת0-9_]{3,20}" aria-describedby="reg-username-hint reg-username-error">
+          <span class="hint" id="reg-username-hint">3–20 תווים: אותיות בעברית או באנגלית, ספרות או קו תחתון.</span>
+          <span class="field-error" id="reg-username-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="reg-fullname">שם מלא</label>
+          <input id="reg-fullname" name="fullName" type="text" autocomplete="name" required maxlength="40" aria-describedby="reg-fullname-error">
+          <span class="field-error" id="reg-fullname-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="reg-email">אימייל</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" required maxlength="80" dir="ltr" aria-describedby="reg-email-hint reg-email-error">
+          <span class="hint" id="reg-email-hint">לדוגמה: name@example.com</span>
+          <span class="field-error" id="reg-email-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="reg-password">סיסמה</label>
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8"
+                 aria-describedby="reg-password-hint reg-password-error">
+          <span class="hint" id="reg-password-hint">8 תווים לפחות, כולל אות אחת וספרה אחת לפחות.</span>
+          <span class="field-error" id="reg-password-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="reg-confirm">אימות סיסמה</label>
+          <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="reg-confirm-error">
+          <span class="field-error" id="reg-confirm-error" aria-live="polite"></span>
+        </div>
+        <p id="register-message" class="message" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary" id="register-button">הרשמה וכניסה</button>
+      </form>
+
+      <p class="switch-link">כבר רשומים? <a href="index.html">לכניסה</a></p>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

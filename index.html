@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- index.html – עמוד הכניסה של תחנת משחק -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>כניסה | תחנת משחק</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"> תחנת משחק</a>
+    <nav aria-label="ניווט ראשי">
+      <a href="register.html">הרשמה</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="card auth-card" aria-labelledby="login-title">
+      <h1 id="login-title">כניסה לתחנה</h1>
+      <p class="lead">התחברו כדי לשחק ב"לוכדי כוכבים" וב"זיכרון בחלל" ולשמור את השיאים שלכם.</p>
+
+      <p id="page-message" class="message" role="status" hidden></p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-username">שם משתמש</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" required maxlength="20">
+          <span class="field-error" id="login-username-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="login-password">סיסמה</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <span class="field-error" id="login-password-error" aria-live="polite"></span>
+        </div>
+        <p id="login-message" class="message" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary" id="login-button">כניסה</button>
+      </form>
+
+      <p class="switch-link">עדיין אין לכם חשבון? <a href="register.html">להרשמה</a></p>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* auth.css – עיצוב עמודי הכניסה וההרשמה */
+
+.auth-main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 6vw, 4rem) 1rem 3rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  animation: fade-in 0.35s ease;
+}
+
+.auth-card .lead { color: var(--text-dim); }
+
+.auth-card form .btn-primary { width: 100%; margin-top: 0.5rem; }
+
+.auth-card .message { margin-bottom: 1rem; }
+
+.switch-link { margin: 1.25rem 0 0; text-align: center; color: var(--text-dim); }
